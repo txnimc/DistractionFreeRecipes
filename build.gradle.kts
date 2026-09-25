@@ -7,7 +7,7 @@ val templateSettings = object : BlahajSettings {
 		override fun addGlobal(mod : ModData, deps: DependencyHandler) {
 			deps.modCompileOnly(modrinth("emi", "1.1.18+${mod.mcVersion}+${mod.loader}"))
 			deps.modCompileOnly("mezz.jei:jei-${mod.mcVersion}-${mod.loader}:${when (mod.mcVersion) {
-				"1.21.1" -> "19.21.0.247"
+				"1.21.1" -> "19.57.0.447"
 				"1.20.1" -> "15.20.0.105"
 				else -> ""
 			}}")
