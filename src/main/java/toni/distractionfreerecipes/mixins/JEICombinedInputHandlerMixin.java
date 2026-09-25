@@ -15,7 +15,7 @@ import toni.distractionfreerecipes.foundation.JEIInputHandler;
 // created by IIngredientListOverlayContents, so it is wrapped where IngredientListOverlay builds it.
 @Mixin(value = IngredientListOverlay.class #if FORGE , remap = false #endif)
 public class JEICombinedInputHandlerMixin {
-    @WrapOperation(method = "createInputHandler", at = @At(value = "INVOKE", target = "Lmezz/jei/gui/overlay/ingredients/IIngredientListOverlayContents;createInputHandler()Lmezz/jei/common/input/IUserInputHandler;"))
+    @WrapOperation(method = "createInputHandler", at = @At(value = "INVOKE", target = "Lmezz/jei/gui/overlay/ingredients/IIngredientListOverlayContents;createInputHandler()Lmezz/jei/common/input/IUserInputHandler;"), remap = false)
     private IUserInputHandler distractionFreeRecipes$createInputHandler(IIngredientListOverlayContents instance, Operation<IUserInputHandler> original) {
         return new JEIInputHandler(original.call(instance), (JEIAccessor) this);
     }

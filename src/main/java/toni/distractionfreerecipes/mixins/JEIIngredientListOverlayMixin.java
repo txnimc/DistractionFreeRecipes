@@ -82,13 +82,14 @@ public abstract class JEIIngredientListOverlayMixin implements JEIAccessor {
             "getIngredientUnderMouse(Lmezz/jei/api/ingredients/IIngredientType;)Ljava/lang/Object;"
         },
         at = @At(value = "INVOKE", target = "Lmezz/jei/gui/overlay/ingredients/IIngredientListOverlayContents;getIngredientUnderMouse(DD)Ljava/util/stream/Stream;"),
-        require = 3
+        require = 3,
+        remap = false
     )
     private Stream<?> distractionFreeRecipes$getIngredientUnderMouse(IIngredientListOverlayContents instance, double mouseX, double mouseY, Operation<Stream<?>> original) {
         return distractionFreeRecipes$isHidden() ? Stream.empty() : original.call(instance, mouseX, mouseY);
     }
 
-    @WrapOperation(method = "getDraggableIngredientUnderMouse", at = @At(value = "INVOKE", target = "Lmezz/jei/gui/overlay/ingredients/IIngredientListOverlayContents;getDraggableIngredientUnderMouse(DD)Ljava/util/stream/Stream;"))
+    @WrapOperation(method = "getDraggableIngredientUnderMouse", at = @At(value = "INVOKE", target = "Lmezz/jei/gui/overlay/ingredients/IIngredientListOverlayContents;getDraggableIngredientUnderMouse(DD)Ljava/util/stream/Stream;"), remap = false)
     private Stream<?> distractionFreeRecipes$getDraggableIngredientUnderMouse(IIngredientListOverlayContents instance, double mouseX, double mouseY, Operation<Stream<?>> original) {
         return distractionFreeRecipes$isHidden() ? Stream.empty() : original.call(instance, mouseX, mouseY);
     }
