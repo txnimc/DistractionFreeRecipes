@@ -1,5 +1,26 @@
 package toni.distractionfreerecipes.mixins;
 
+#if AFTER_21_1
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import mezz.jei.common.input.IUserInputHandler;
+import mezz.jei.gui.overlay.IngredientListOverlay;
+import mezz.jei.gui.overlay.ingredients.IIngredientListOverlayContents;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import toni.distractionfreerecipes.foundation.JEIAccessor;
+import toni.distractionfreerecipes.foundation.JEIInputHandler;
+
+// JEI 19.40+ removed IngredientGridWithNavigation$UserInputHandler; the grid's input handler is now
+// created by IIngredientListOverlayContents, so it is wrapped where IngredientListOverlay builds it.
+@Mixin(value = IngredientListOverlay.class #if FORGE , remap = false #endif)
+public class JEICombinedInputHandlerMixin {
+    @WrapOperation(method = "createInputHandler", at = @At(value = "INVOKE", target = "Lmezz/jei/gui/overlay/ingredients/IIngredientListOverlayContents;createInputHandler()Lmezz/jei/common/input/IUserInputHandler;"), remap = false)
+    private IUserInputHandler distractionFreeRecipes$createInputHandler(IIngredientListOverlayContents instance, Operation<IUserInputHandler> original) {
+        return new JEIInputHandler(original.call(instance), (JEIAccessor) this);
+    }
+}
+#else
 import com.mojang.blaze3d.platform.InputConstants;
 import mezz.jei.common.Internal;
 import mezz.jei.common.input.IInternalKeyMappings;
@@ -47,3 +68,4 @@ public class JEICombinedInputHandlerMixin {
         }
     }
 }
+#endif

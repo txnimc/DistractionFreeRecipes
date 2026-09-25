@@ -1,6 +1,10 @@
 package toni.distractionfreerecipes.foundation;
 
+#if AFTER_21_1
+import mezz.jei.common.input.UserInput;
+#else
 import mezz.jei.gui.input.UserInput;
+#endif
 import toni.distractionfreerecipes.foundation.config.AllConfigs;
 
 public class JEIHelper {
