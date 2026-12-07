@@ -1,0 +1,34 @@
+# The recipe viewer's list is hidden until something is typed in its search field, and the toggle button works.
+# Runs with whichever viewer the dev run has (DFR_VIEWER=jei|rei|emi, see mod.gradle.kts); the dfr_viewer detail names it.
+hud off
+cmd gamemode survival @a
+cmd tp @a 0.5 -60 0.5 -90 0
+wait 60
+java dfr_reset
+press inventory
+wait 40
+java dfr_viewer any
+java dfr_state hint
+java dfr_list hidden
+shot 01_hidden
+java dfr_search stone
+wait 20
+java dfr_state none
+java dfr_list shown
+shot 02_searching
+java dfr_search -
+wait 20
+java dfr_state hint
+java dfr_list hidden
+java dfr_click
+wait 20
+java dfr_enabled no
+java dfr_state hide_button
+java dfr_list shown
+shot 03_always_shown
+java dfr_click
+wait 20
+java dfr_enabled yes
+java dfr_state hint
+java dfr_list hidden
+close
