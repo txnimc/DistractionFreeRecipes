@@ -116,8 +116,13 @@ public final class RecipePanel {
         if (minecraft.gui.screen() == null || buttonBounds() == null) return false;
         var window = minecraft.getWindow();
         if (window.getScreenWidth() <= 0 || window.getScreenHeight() <= 0) return false;
-        double mx = minecraft.mouseHandler.xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
+        //? if >=26.4 {
+        double mx = minecraft.mouseHandler.getScaledXPos(window);
+        double my = minecraft.mouseHandler.getScaledYPos(window);
+        //?} else {
+        /*double mx = minecraft.mouseHandler.xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
         double my = minecraft.mouseHandler.ypos() * window.getGuiScaledHeight() / window.getScreenHeight();
+        *///?}
         return clickAt((int) mx, (int) my);
     }
 
