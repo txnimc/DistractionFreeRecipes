@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import toni.distractionfreerecipes.DfrConfig;
 
 // The "lowerOpacity" setting on 1.21.1: EMI's search field (a vanilla text box) gets a faint background.
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(EditBox.class)
 public class EmiSearchBoxMixin {
     @Redirect(method = "renderWidget", require = 0, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/ResourceLocation;IIII)V"))

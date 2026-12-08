@@ -14,6 +14,7 @@ import toni.distractionfreerecipes.RecipePanel;
 
 // EMI's index sidebar: not visible, and not drawn, while the search is empty; the hint is drawn in its place.
 @Pseudo
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(targets = "dev.emi.emi.screen.EmiScreenManager$SidebarPanel", remap = false)
 public class EmiSidebarMixin {
     private static boolean distraction_free_recipes$searchEmpty() {

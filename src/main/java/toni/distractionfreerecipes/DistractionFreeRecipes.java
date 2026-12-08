@@ -1,7 +1,6 @@
 package toni.distractionfreerecipes;
 
 import toni.distractionfreerecipes.platform.Platform;
-import toni.distractionfreerecipes.playtest.PlaytestBoot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,7 +18,6 @@ public final class DistractionFreeRecipes {
 
     public static void init(Platform platform) {
         Platform.set(platform);
-        PlaytestBoot.init();
         LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 }

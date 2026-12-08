@@ -11,6 +11,7 @@ import toni.distractionfreerecipes.compat.jei.JeiCompat;
 
 /** Draws the hint and the toggle button over JEI's ingredient list overlay. */
 @Pseudo
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(targets = "mezz.jei.gui.overlay.IngredientListOverlay", remap = false)
 public class JeiOverlayMixin {
     @Inject(method = "drawForeground", at = @At("TAIL"), require = 0, remap = false)

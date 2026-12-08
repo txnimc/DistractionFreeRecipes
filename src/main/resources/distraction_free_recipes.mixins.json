@@ -4,14 +4,9 @@
   "package": "toni.distractionfreerecipes.mixin",
   "compatibilityLevel": "JAVA_17",
   "plugin": "toni.distractionfreerecipes.mixin.DfrMixinPlugin",
-  "mixins": [
-  ],
-  "client": [
-    "client.MinecraftMixin",
-    "client.MouseHandlerMixin"
-  ],
-  "server": [
-  ],
+  "mixins": [],
+  "client": [],
+  "server": [],
   "injectors": {
     "defaultRequire": 1
   }

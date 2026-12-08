@@ -9,6 +9,7 @@ import toni.distractionfreerecipes.compat.rei.ReiCompat;
 
 /** Draws the hint and the toggle button over REI's overlay. On 26.x REI draws with its own subclass of the vanilla graphics. */
 @Pseudo
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(targets = "me.shedaniel.rei.impl.client.gui.ScreenOverlayImpl", remap = false)
 public class ReiOverlayMixin {
     //? if >=26.1 {

@@ -9,6 +9,7 @@ import toni.distractionfreerecipes.DfrConfig;
 
 /** REI can hide its entry panel while the search is empty (a setting, off by default): this mod answers "yes" for it. */
 @Pseudo
+@dev.kikugie.fletching_table.mixin.MixinIgnore // added by the mixin plugin, not by the generated list
 @Mixin(targets = "me.shedaniel.rei.impl.client.config.ConfigObjectImpl", remap = false)
 public class ReiConfigMixin {
     @Inject(method = "isHidingEntryPanelIfIdle", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
