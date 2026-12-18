@@ -1,10 +1,10 @@
 {
   "tiers": {
     "quick": [
-      {"targets": ["26.4-neoforge"], "mode": "server", "script": "server/smoke.txt"}
+      {"targets": ["26.4.1-neoforge"], "mode": "server", "script": "server/smoke.txt"}
     ],
     "servers": [
-      {"targets": ["26.4-neoforge", "26.1.2-neoforge", "1.21.1-neoforge", "1.20.1-forge"], "mode": "server", "script": "server/smoke.txt"}
+      {"targets": ["26.4.1-neoforge", "26.1.2-neoforge", "1.21.1-neoforge", "1.20.1-forge"], "mode": "server", "script": "server/smoke.txt"}
     ],
     "viewer": [
       {"targets": ["26.1.2-fabric", "26.1.2-neoforge", "1.21.1-fabric", "1.21.1-neoforge", "1.20.1-fabric", "1.20.1-forge"], "mode": "client", "script": "client/viewer.txt"}
@@ -13,9 +13,9 @@
       {"targets": ["1.21.1-fabric", "1.21.1-neoforge", "1.20.1-fabric", "1.20.1-forge"], "mode": "client", "script": "client/viewer.txt"}
     ],
     "full": [
-      {"targets": ["26.4-neoforge", "26.1.2-neoforge", "1.21.1-neoforge", "1.20.1-forge"], "mode": "server", "script": "server/smoke.txt"},
+      {"targets": ["26.4.1-neoforge", "26.1.2-neoforge", "1.21.1-neoforge", "1.20.1-forge"], "mode": "server", "script": "server/smoke.txt"},
       {"targets": ["26.1.2-fabric", "26.1.2-neoforge", "1.21.1-fabric", "1.21.1-neoforge", "1.20.1-fabric", "1.20.1-forge"], "mode": "client", "script": "client/viewer.txt"},
-      {"targets": ["26.4-fabric", "26.4-neoforge"], "mode": "client", "script": "client/smoke.txt"}
+      {"targets": ["26.4.1-fabric", "26.4.1-neoforge"], "mode": "client", "script": "client/smoke.txt"}
     ]
   }
 }
